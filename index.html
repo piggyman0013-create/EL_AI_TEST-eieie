@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Needs Discovery — Earthline</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --card: #ffffff;
+    --accent: #1a6b4a;
+    --accent-light: #e8f5ee;
+    --accent-mid: #2d9467;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 12px;
+    --tag-bg: #f0faf5;
+    --tag-border: #a7d7be;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1rem 4rem; }
+  .container { max-width: 680px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 2.5rem; padding: 2.5rem 2rem; background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); }
+  .logo-mark { width: 48px; height: 48px; background: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-size: 22px; }
+  .header h1 { font-size: 1.5rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; letter-spacing: -0.3px; }
+  .header p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+  .badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.75rem; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-bottom: 1rem; border: 1px solid var(--tag-border); }
+  .section { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); padding: 1.75rem; margin-bottom: 1rem; }
+  .section-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--accent); color: white; border-radius: 50%; font-size: 0.75rem; font-weight: 600; margin-right: 10px; flex-shrink: 0; }
+  .section-title { display: flex; align-items: center; font-size: 1rem; font-weight: 600; margin-bottom: 1.25rem; color: var(--text); }
+  .dept-tag { display: inline-block; font-size: 0.72rem; font-weight: 500; padding: 2px 8px; border-radius: 4px; margin-left: 8px; background: var(--tag-bg); color: var(--accent); border: 1px solid var(--tag-border); vertical-align: middle; }
+  label.field-label { display: block; font-size: 0.9rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; margin-top: 1.25rem; }
+  label.field-label:first-of-type { margin-top: 0; }
+  .hint { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; font-weight: 400; }
+  input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 0.625rem 0.875rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.9rem; color: var(--text); background: white; transition: border-color 0.15s; outline: none; }
+  input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px rgba(45,148,103,0.1); }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+  .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-group label, .checkbox-group label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.15s; background: #fafafa; }
+  .radio-group label:hover, .checkbox-group label:hover { border-color: var(--accent-mid); background: var(--accent-light); }
+  .radio-group input[type="radio"], .checkbox-group input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+  .scale-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .scale-group label { display: flex; flex-direction: column; align-items: center; cursor: pointer; gap: 4px; }
+  .scale-group input[type="radio"] { display: none; }
+  .scale-btn { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border); background: #fafafa; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 500; transition: all 0.15s; color: var(--muted); }
+  .scale-group input[type="radio"]:checked + .scale-btn { background: var(--accent); border-color: var(--accent); color: white; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .dept-section { background: var(--accent-light); border: 1px solid var(--tag-border); border-radius: 10px; padding: 1.25rem; margin-top: 1.25rem; }
+  .dept-section-title { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
+  .submit-btn { width: 100%; padding: 0.875rem; background: var(--accent); color: white; font-family: inherit; font-size: 1rem; font-weight: 600; border: none; border-radius: var(--radius); cursor: pointer; transition: all 0.15s; margin-top: 1.5rem; letter-spacing: 0.2px; }
+  .submit-btn:hover { background: #155a3e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,107,74,0.25); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .footer-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 1.5rem; line-height: 1.6; }
+  .success-screen { display: none; text-align: center; padding: 3rem 2rem; background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); }
+  .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .success-screen h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .success-screen p { color: var(--muted); font-size: 0.9rem; }
+  .dept-questions { display: none; }
+  .dept-questions.active { display: block; }
+  .error-msg { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 12px 16px; border-radius: 8px; font-size: 0.85rem; margin-top: 1rem; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="logo-mark">🌱</div>
+    <div class="badge">Earthline Co., Ltd.</div>
+    <h1>สำรวจความต้องการ AI</h1>
+    <p>แบบสอบถามนี้ใช้เวลาประมาณ <strong>5 นาที</strong><br>ข้อมูลจะช่วยให้เราออกแบบการอบรม AI ที่ตรงกับงานของคุณจริงๆ</p>
+  </div>
+
+  <form id="mainForm">
+
+    <div class="section">
+      <div class="section-title"><span class="section-num">1</span>ข้อมูลพื้นฐาน</div>
+      <label class="field-label">ชื่อ-นามสกุล <span style="color:#e74c3c">*</span></label>
+      <input type="text" name="name" placeholder="กรอกชื่อ-นามสกุล" required>
+      <label class="field-label">แผนก (Department) <span style="color:#e74c3c">*</span></label>
+      <select name="department" id="deptSelect" required onchange="showDeptQuestions(this.value)">
+        <option value="">— เลือกแผนก —</option>
+        <option value="sales">Sales / Marketing</option>
+        <option value="warehouse">Warehouse / Logistics</option>
+        <option value="hr">HR / Admin</option>
+        <option value="purchasing">Purchasing</option>
+        <option value="cs">Customer Service (CS)</option>
+      </select>
+      <label class="field-label">ตำแหน่งงาน</label>
+      <input type="text" name="position" placeholder="เช่น Sales Executive, Admin Officer">
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="section-num">2</span>ประสบการณ์กับ AI ในปัจจุบัน</div>
+      <label class="field-label">คุณเคยใช้ AI tool อะไรบ้าง? (เลือกได้หลายข้อ)</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="ai_tools" value="ChatGPT"> ChatGPT</label>
+        <label><input type="checkbox" name="ai_tools" value="Claude"> Claude (Anthropic)</label>
+        <label><input type="checkbox" name="ai_tools" value="Gemini"> Gemini (Google)</label>
+        <label><input type="checkbox" name="ai_tools" value="Copilot"> Microsoft Copilot</label>
+        <label><input type="checkbox" name="ai_tools" value="Other"> อื่นๆ</label>
+        <label><input type="checkbox" name="ai_tools" value="None"> ยังไม่เคยใช้เลย</label>
+      </div>
+      <label class="field-label">ระดับความคุ้นเคยกับ AI ในปัจจุบัน</label>
+      <div class="scale-group">
+        <label><input type="radio" name="ai_level" value="1"><div class="scale-btn">1</div></label>
+        <label><input type="radio" name="ai_level" value="2"><div class="scale-btn">2</div></label>
+        <label><input type="radio" name="ai_level" value="3"><div class="scale-btn">3</div></label>
+        <label><input type="radio" name="ai_level" value="4"><div class="scale-btn">4</div></label>
+        <label><input type="radio" name="ai_level" value="5"><div class="scale-btn">5</div></label>
+      </div>
+      <div class="scale-labels" style="width:268px"><span>ไม่รู้จักเลย</span><span>ใช้งานคล่อง</span></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="section-num">3</span>งานประจำวันและ pain points</div>
+      <label class="field-label">งาน 3 อย่างที่คุณทำบ่อยที่สุดในแต่ละวัน คืออะไร?</label>
+      <p class="hint">เช่น ตอบ email ลูกค้า, จัดทำเอกสาร, กรอก Excel, โทรหาซัพพลายเออร์</p>
+      <textarea name="daily_tasks" placeholder="1. &#10;2. &#10;3. "></textarea>
+      <label class="field-label">งานไหนที่รู้สึกว่า "เสียเวลามากที่สุด" หรือน่าเบื่อที่สุด?</label>
+      <textarea name="time_wasting" placeholder="อธิบายให้ละเอียดเท่าที่ทำได้..."></textarea>
+      <label class="field-label">มีงานไหนที่คุณทำซ้ำๆ แทบไม่ต้องคิดมาก?</label>
+      <p class="hint">งานแบบนี้มักเป็นจุดที่ AI ช่วยได้มากที่สุด</p>
+      <textarea name="repetitive_tasks" placeholder="เช่น copy ข้อมูลจากไฟล์นึงไปอีกไฟล์, ส่งอีเมลซ้ำๆ ต่างบริษัท..."></textarea>
+      <label class="field-label">ถ้ามีผู้ช่วยที่ช่วยงานได้ทันที คุณอยากให้ช่วยอะไรมากที่สุด?</label>
+      <textarea name="wish_help" placeholder="ตอบอิสระ ไม่ต้องเกี่ยวกับ AI ก็ได้..."></textarea>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="section-num">4</span>คำถามเฉพาะแผนก <span class="dept-tag" id="deptLabel">เลือกแผนกก่อน</span></div>
+
+      <div id="dept-sales" class="dept-questions">
+        <div class="dept-section">
+          <div class="dept-section-title">📊 Sales / Marketing</div>
+          <label class="field-label">งานเขียน (email, proposal, brochure) ใช้เวลาเฉลี่ยกี่ชั่วโมงต่อสัปดาห์?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q1" value="น้อยกว่า 1 ชั่วโมง"> น้อยกว่า 1 ชั่วโมง</label>
+            <label><input type="radio" name="dept_q1" value="1-3 ชั่วโมง"> 1–3 ชั่วโมง</label>
+            <label><input type="radio" name="dept_q1" value="3-5 ชั่วโมง"> 3–5 ชั่วโมง</label>
+            <label><input type="radio" name="dept_q1" value="มากกว่า 5 ชั่วโมง"> มากกว่า 5 ชั่วโมง</label>
+          </div>
+          <label class="field-label">คุณต้องการข้อมูลคู่แข่งหรือข้อมูลตลาดบ่อยแค่ไหน?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q2" value="ทุกวัน"> ทุกวัน</label>
+            <label><input type="radio" name="dept_q2" value="รายสัปดาห์"> รายสัปดาห์</label>
+            <label><input type="radio" name="dept_q2" value="รายเดือน"> รายเดือน</label>
+            <label><input type="radio" name="dept_q2" value="แทบไม่ได้ใช้"> แทบไม่ได้ใช้</label>
+          </div>
+          <label class="field-label">อยากให้ AI ช่วยด้านการขายอะไรมากที่สุด?</label>
+          <textarea name="dept_q3" placeholder="เช่น ร่าง email follow-up, สรุปข้อมูลสินค้าให้ลูกค้า, แปลเอกสาร..."></textarea>
+        </div>
+      </div>
+
+      <div id="dept-warehouse" class="dept-questions">
+        <div class="dept-section">
+          <div class="dept-section-title">📦 Warehouse / Logistics</div>
+          <label class="field-label">งานเอกสารที่ต้องทำประจำ ใช้เวลาเฉลี่ยเท่าไหร่?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q1" value="น้อยกว่า 30 นาที/วัน"> น้อยกว่า 30 นาที/วัน</label>
+            <label><input type="radio" name="dept_q1" value="30-60 นาที/วัน"> 30–60 นาที/วัน</label>
+            <label><input type="radio" name="dept_q1" value="มากกว่า 1 ชั่วโมง/วัน"> มากกว่า 1 ชั่วโมง/วัน</label>
+          </div>
+          <label class="field-label">มีข้อมูลอะไรที่ต้อง key ซ้ำหลายที่?</label>
+          <textarea name="dept_q2" placeholder="อธิบาย..."></textarea>
+          <label class="field-label">อยากให้ AI ช่วยด้าน Warehouse อะไรมากที่สุด?</label>
+          <textarea name="dept_q3" placeholder="เช่น สรุปรายงานสินค้าคงคลัง, แจ้งเตือนวันหมดอายุ..."></textarea>
+        </div>
+      </div>
+
+      <div id="dept-hr" class="dept-questions">
+        <div class="dept-section">
+          <div class="dept-section-title">👥 HR / Admin</div>
+          <label class="field-label">งานเอกสาร HR ใช้เวลาเฉลี่ยกี่ชั่วโมงต่อสัปดาห์?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q1" value="น้อยกว่า 2 ชั่วโมง"> น้อยกว่า 2 ชั่วโมง</label>
+            <label><input type="radio" name="dept_q1" value="2-5 ชั่วโมง"> 2–5 ชั่วโมง</label>
+            <label><input type="radio" name="dept_q1" value="มากกว่า 5 ชั่วโมง"> มากกว่า 5 ชั่วโมง</label>
+          </div>
+          <label class="field-label">มีการจัดการข้อมูลพนักงานที่ต้องทำ manual บ้างไหม?</label>
+          <textarea name="dept_q2" placeholder="เช่น ทำตารางเวรด้วย Excel, จัดการวันลาด้วยมือ..."></textarea>
+          <label class="field-label">อยากให้ AI ช่วยด้าน HR/Admin อะไรมากที่สุด?</label>
+          <textarea name="dept_q3" placeholder="เช่น ร่างประกาศ, สรุปข้อมูลพนักงาน, จัดทำ template เอกสาร..."></textarea>
+        </div>
+      </div>
+
+      <div id="dept-purchasing" class="dept-questions">
+        <div class="dept-section">
+          <div class="dept-section-title">🛒 Purchasing</div>
+          <label class="field-label">การติดต่อ supplier ใช้เวลาเฉลี่ยกี่ชั่วโมงต่อสัปดาห์?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q1" value="น้อยกว่า 2 ชั่วโมง"> น้อยกว่า 2 ชั่วโมง</label>
+            <label><input type="radio" name="dept_q1" value="2-5 ชั่วโมง"> 2–5 ชั่วโมง</label>
+            <label><input type="radio" name="dept_q1" value="มากกว่า 5 ชั่วโมง"> มากกว่า 5 ชั่วโมง</label>
+          </div>
+          <label class="field-label">มีการเปรียบเทียบราคาหรือสเปคจากหลาย supplier บ้างไหม?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q2" value="บ่อย (เกือบทุกสัปดาห์)"> บ่อย (เกือบทุกสัปดาห์)</label>
+            <label><input type="radio" name="dept_q2" value="บางครั้ง"> บางครั้ง</label>
+            <label><input type="radio" name="dept_q2" value="ไม่ค่อยได้ทำ"> ไม่ค่อยได้ทำ</label>
+          </div>
+          <label class="field-label">อยากให้ AI ช่วยด้าน Purchasing อะไรมากที่สุด?</label>
+          <textarea name="dept_q3" placeholder="เช่น ร่าง PO, สรุปเปรียบเทียบ supplier, แปลสเปคสินค้า..."></textarea>
+        </div>
+      </div>
+
+      <div id="dept-cs" class="dept-questions">
+        <div class="dept-section">
+          <div class="dept-section-title">🎧 Customer Service</div>
+          <label class="field-label">โดยเฉลี่ยต้องรับหรือตอบ inquiry กี่เรื่องต่อวัน?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q1" value="น้อยกว่า 5 เรื่อง"> น้อยกว่า 5 เรื่อง</label>
+            <label><input type="radio" name="dept_q1" value="5-15 เรื่อง"> 5–15 เรื่อง</label>
+            <label><input type="radio" name="dept_q1" value="มากกว่า 15 เรื่อง"> มากกว่า 15 เรื่อง</label>
+          </div>
+          <label class="field-label">มีคำถามจากลูกค้าที่ถามซ้ำๆ บ่อยๆ ไหม?</label>
+          <textarea name="dept_q2" placeholder="เช่น ถามวิธีใช้งาน, ถามเรื่องการรับประกัน, ถามสถานะสินค้า..."></textarea>
+          <label class="field-label">อยากให้ AI ช่วยด้าน CS อะไรมากที่สุด?</label>
+          <textarea name="dept_q3" placeholder="เช่น ร่างคำตอบลูกค้า, สรุปปัญหาที่พบบ่อย, แปลคู่มือสินค้า..."></textarea>
+        </div>
+      </div>
+
+      <p id="dept-default" style="color:var(--muted);font-size:0.9rem;text-align:center;padding:1rem 0">กรุณาเลือกแผนกในข้อ 1 ก่อน เพื่อดูคำถามเฉพาะของคุณ</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="section-num">5</span>ความคาดหวังและข้อกังวล</div>
+      <label class="field-label">ถ้า AI ช่วยงานได้ดี คุณคาดว่าจะประหยัดเวลาได้วันละกี่ชั่วโมง?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="expected_saving" value="น้อยกว่า 30 นาที"> น้อยกว่า 30 นาที</label>
+        <label><input type="radio" name="expected_saving" value="30-60 นาที"> 30–60 นาที</label>
+        <label><input type="radio" name="expected_saving" value="1-2 ชั่วโมง"> 1–2 ชั่วโมง</label>
+        <label><input type="radio" name="expected_saving" value="มากกว่า 2 ชั่วโมง"> มากกว่า 2 ชั่วโมง</label>
+        <label><input type="radio" name="expected_saving" value="ยังไม่แน่ใจ"> ยังไม่แน่ใจ</label>
+      </div>
+      <label class="field-label">มีข้อกังวลหรือคำถามเกี่ยวกับการใช้ AI ในงานบ้างไหม?</label>
+      <p class="hint">ตอบตรงๆ ได้เลย ไม่มีคำตอบถูกหรือผิด</p>
+      <textarea name="concerns" placeholder="เช่น กังวลเรื่องความลับของข้อมูล, ไม่แน่ใจว่า AI จะทำงานแทนเราไหม..."></textarea>
+      <label class="field-label">มีอะไรที่อยากบอกหรือแนะนำเพิ่มเติมไหม?</label>
+      <textarea name="extra" placeholder="ความคิดเห็นใดๆ ก็ได้ครับ..."></textarea>
+    </div>
+
+    <div class="error-msg" id="errorMsg">เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง หรือติดต่อผู้ดูแลระบบ</div>
+    <button type="submit" class="submit-btn" id="submitBtn">ส่งแบบสอบถาม ✓</button>
+    <p class="footer-note">ข้อมูลของคุณจะถูกใช้เพื่อออกแบบการอบรมเท่านั้น<br>ใช้เวลาประมาณ 5 นาที · ไม่มีคำตอบถูกหรือผิด</p>
+  </form>
+
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✅</div>
+    <h2>ขอบคุณที่ตอบแบบสอบถาม!</h2>
+    <p style="margin-top:0.75rem">ข้อมูลของคุณจะช่วยให้เราออกแบบการอบรม AI<br>ที่ตรงกับงานของคุณจริงๆ ครับ</p>
+    <p style="margin-top:1rem;font-size:0.8rem;color:var(--muted)">Earthline Co., Ltd. · Regulatory & Innovation Team</p>
+  </div>
+
+</div>
+
+<script>
+  // ============================================================
+  // ⚙️ ตั้งค่า: ใส่ URL ของ Apps Script Web App ที่ได้หลัง deploy
+  // ============================================================
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPbONPgaK1-Xu_3s78elkSE8K7aJLu8_f6NNBXdqG4oeTLyBKsitFH9V-FgtcOFRsy/exec";
+  // ============================================================
+
+  function showDeptQuestions(val) {
+    ['sales','warehouse','hr','purchasing','cs'].forEach(d => {
+      document.getElementById('dept-'+d).classList.remove('active');
+    });
+    document.getElementById('dept-default').style.display = 'none';
+    const labels = { sales:'Sales / Marketing', warehouse:'Warehouse / Logistics', hr:'HR / Admin', purchasing:'Purchasing', cs:'Customer Service' };
+    if (val && document.getElementById('dept-'+val)) {
+      document.getElementById('dept-'+val).classList.add('active');
+      document.getElementById('deptLabel').textContent = labels[val] || val;
+    } else {
+      document.getElementById('dept-default').style.display = 'block';
+      document.getElementById('deptLabel').textContent = 'เลือกแผนกก่อน';
+    }
+  }
+
+  document.getElementById('mainForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const errMsg = document.getElementById('errorMsg');
+    btn.disabled = true;
+    btn.textContent = 'กำลังส่งข้อมูล...';
+    errMsg.style.display = 'none';
+
+    // รวบรวมข้อมูลทั้งหมด
+    const form = e.target;
+    const data = {
+      timestamp: new Date().toLocaleString('th-TH'),
+      name: form.name.value,
+      department: form.department.value,
+      position: form.position.value,
+      ai_tools: [...form.querySelectorAll('input[name="ai_tools"]:checked')].map(el => el.value).join(', '),
+      ai_level: form.querySelector('input[name="ai_level"]:checked')?.value || '',
+      daily_tasks: form.daily_tasks.value,
+      time_wasting: form.time_wasting.value,
+      repetitive_tasks: form.repetitive_tasks.value,
+      wish_help: form.wish_help.value,
+      dept_q1: form.querySelector('input[name="dept_q1"]:checked')?.value || form.dept_q1?.value || '',
+      dept_q2: form.querySelector('input[name="dept_q2"]:checked')?.value || form.dept_q2?.value || '',
+      dept_q3: form.dept_q3?.value || '',
+      expected_saving: form.querySelector('input[name="expected_saving"]:checked')?.value || '',
+      concerns: form.concerns.value,
+      extra: form.extra.value,
+    };
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      document.getElementById('mainForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      errMsg.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'ส่งแบบสอบถาม ✓';
+    }
+  });
+</script>
+</body>
+</html>
