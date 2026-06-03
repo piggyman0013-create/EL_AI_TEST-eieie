@@ -86,6 +86,8 @@
         <option value="hr">HR / Admin</option>
         <option value="purchasing">Purchasing</option>
         <option value="cs">Customer Service (CS)</option>
+        <option value="ap">AP (บัญชี)</option>
+        <option value="tech">ช่าง (Technical)</option>
       </select>
       <label class="field-label">ตำแหน่งงาน</label>
       <input type="text" name="position" placeholder="เช่น Sales Executive, Admin Officer">
@@ -220,6 +222,43 @@
         </div>
       </div>
 
+      <div id="dept-ap" class="dept-questions">
+        <div class="dept-section">
+          <div class="dept-section-title">💰 AP (บัญชี)</div>
+          <label class="field-label">งานบัญชีที่ใช้เวลามากที่สุดในแต่ละสัปดาห์คืออะไร?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q1" value="จัดทำเอกสารใบแจ้งหนี้/ใบกำกับภาษี"> จัดทำเอกสารใบแจ้งหนี้/ใบกำกับภาษี</label>
+            <label><input type="radio" name="dept_q1" value="กระทบยอด/ตรวจสอบตัวเลข"> กระทบยอด/ตรวจสอบตัวเลข</label>
+            <label><input type="radio" name="dept_q1" value="จัดทำรายงานบัญชี"> จัดทำรายงานบัญชี</label>
+            <label><input type="radio" name="dept_q1" value="ติดตามการชำระเงิน"> ติดตามการชำระเงิน</label>
+          </div>
+          <label class="field-label">มีการ key ข้อมูลซ้ำระหว่างระบบต่างๆ (เช่น Excel กับโปรแกรมบัญชี) บ้างไหม?</label>
+          <textarea name="dept_q2" placeholder="อธิบาย..."></textarea>
+          <label class="field-label">อยากให้ AI ช่วยด้านบัญชีอะไรมากที่สุด?</label>
+          <textarea name="dept_q3" placeholder="เช่น สรุปรายงาน, ตรวจสอบความถูกต้องของเอกสาร, ร่างอีเมลทวงหนี้..."></textarea>
+        </div>
+      </div>
+
+      <div id="dept-tech" class="dept-questions">
+        <div class="dept-section">
+          <div class="dept-section-title">🔧 ช่าง (Technical)</div>
+          <label class="field-label">งานเอกสารที่เกี่ยวกับช่าง (service report, ใบงาน) ใช้เวลาเฉลี่ยเท่าไหร่?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q1" value="น้อยกว่า 30 นาที/วัน"> น้อยกว่า 30 นาที/วัน</label>
+            <label><input type="radio" name="dept_q1" value="30-60 นาที/วัน"> 30–60 นาที/วัน</label>
+            <label><input type="radio" name="dept_q1" value="มากกว่า 1 ชั่วโมง/วัน"> มากกว่า 1 ชั่วโมง/วัน</label>
+          </div>
+          <label class="field-label">มีการค้นหาข้อมูลทางเทคนิค (manual, spec, วิธีแก้ปัญหา) บ่อยแค่ไหน?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="dept_q2" value="ทุกวัน"> ทุกวัน</label>
+            <label><input type="radio" name="dept_q2" value="สัปดาห์ละหลายครั้ง"> สัปดาห์ละหลายครั้ง</label>
+            <label><input type="radio" name="dept_q2" value="บางครั้ง"> บางครั้ง</label>
+          </div>
+          <label class="field-label">อยากให้ AI ช่วยด้านงานช่างอะไรมากที่สุด?</label>
+          <textarea name="dept_q3" placeholder="เช่น แปล manual ภาษาอังกฤษ, เขียน service report, ค้นหาวิธีแก้ปัญหาอุปกรณ์..."></textarea>
+        </div>
+      </div>
+
       <p id="dept-default" style="color:var(--muted);font-size:0.9rem;text-align:center;padding:1rem 0">กรุณาเลือกแผนกในข้อ 1 ก่อน เพื่อดูคำถามเฉพาะของคุณ</p>
     </div>
 
@@ -258,15 +297,15 @@
   // ============================================================
   // ⚙️ ตั้งค่า: ใส่ URL ของ Apps Script Web App ที่ได้หลัง deploy
   // ============================================================
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPbONPgaK1-Xu_3s78elkSE8K7aJLu8_f6NNBXdqG4oeTLyBKsitFH9V-FgtcOFRsy/exec";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcG1qL76HXApoQ7DZzL2gvmEfmR7ZNmlmUFmbWuGJzHGUD_mHyYNjsVrSO74A5nr5z/exec";
   // ============================================================
 
   function showDeptQuestions(val) {
-    ['sales','warehouse','hr','purchasing','cs'].forEach(d => {
+    ['sales','warehouse','hr','purchasing','cs','ap','tech'].forEach(d => {
       document.getElementById('dept-'+d).classList.remove('active');
     });
     document.getElementById('dept-default').style.display = 'none';
-    const labels = { sales:'Sales / Marketing', warehouse:'Warehouse / Logistics', hr:'HR / Admin', purchasing:'Purchasing', cs:'Customer Service' };
+    const labels = { sales:'Sales / Marketing', warehouse:'Warehouse / Logistics', hr:'HR / Admin', purchasing:'Purchasing', cs:'Customer Service', ap:'AP (บัญชี)', tech:'ช่าง (Technical)' };
     if (val && document.getElementById('dept-'+val)) {
       document.getElementById('dept-'+val).classList.add('active');
       document.getElementById('deptLabel').textContent = labels[val] || val;
@@ -276,7 +315,7 @@
     }
   }
 
-  document.getElementById('mainForm').addEventListener('submit', async function(e) {
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const btn = document.getElementById('submitBtn');
     const errMsg = document.getElementById('errorMsg');
@@ -284,9 +323,20 @@
     btn.textContent = 'กำลังส่งข้อมูล...';
     errMsg.style.display = 'none';
 
-    // รวบรวมข้อมูลทั้งหมด
     const form = e.target;
-    const data = {
+
+    // สร้าง hidden form แล้ว submit ผ่าน iframe — หลีกเลี่ยง CORS ได้ 100%
+    const iframe = document.createElement('iframe');
+    iframe.name = 'hidden_iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    const hiddenForm = document.createElement('form');
+    hiddenForm.method = 'POST';
+    hiddenForm.action = APPS_SCRIPT_URL;
+    hiddenForm.target = 'hidden_iframe';
+
+    const fields = {
       timestamp: new Date().toLocaleString('th-TH'),
       name: form.name.value,
       department: form.department.value,
@@ -297,29 +347,45 @@
       time_wasting: form.time_wasting.value,
       repetitive_tasks: form.repetitive_tasks.value,
       wish_help: form.wish_help.value,
-      dept_q1: form.querySelector('input[name="dept_q1"]:checked')?.value || form.dept_q1?.value || '',
-      dept_q2: form.querySelector('input[name="dept_q2"]:checked')?.value || form.dept_q2?.value || '',
-      dept_q3: form.dept_q3?.value || '',
+      dept_q1: form.querySelector('input[name="dept_q1"]:checked')?.value || '',
+      dept_q2: form.querySelector('input[name="dept_q2"]:checked')?.value || form.querySelector('textarea[name="dept_q2"]')?.value || '',
+      dept_q3: form.querySelector('textarea[name="dept_q3"]')?.value || '',
       expected_saving: form.querySelector('input[name="expected_saving"]:checked')?.value || '',
       concerns: form.concerns.value,
       extra: form.extra.value,
     };
 
-    try {
-      await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
+    for (const [key, value] of Object.entries(fields)) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      hiddenForm.appendChild(input);
+    }
+
+    document.body.appendChild(hiddenForm);
+
+    // แสดง success หลัง submit (iframe onload หรือ timeout 2.5s)
+    function showSuccess() {
+      if (document.getElementById('mainForm').style.display !== 'none') return;
       document.getElementById('mainForm').style.display = 'none';
       document.getElementById('successScreen').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (err) {
-      errMsg.style.display = 'block';
-      btn.disabled = false;
-      btn.textContent = 'ส่งแบบสอบถาม ✓';
     }
+
+    iframe.onload = function() {
+      document.getElementById('mainForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    setTimeout(function() {
+      document.getElementById('mainForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 2500);
+
+    hiddenForm.submit();
   });
 </script>
 </body>
