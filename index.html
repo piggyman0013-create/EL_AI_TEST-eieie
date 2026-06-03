@@ -127,6 +127,14 @@
       <textarea name="repetitive_tasks" placeholder="เช่น copy ข้อมูลจากไฟล์นึงไปอีกไฟล์, ส่งอีเมลซ้ำๆ ต่างบริษัท..."></textarea>
       <label class="field-label">ถ้ามีผู้ช่วยที่ช่วยงานได้ทันที คุณอยากให้ช่วยอะไรมากที่สุด?</label>
       <textarea name="wish_help" placeholder="ตอบอิสระ ไม่ต้องเกี่ยวกับ AI ก็ได้..."></textarea>
+
+      <label class="field-label">ปัญหาที่เกิดขึ้นในการทำงาน</label>
+      <p class="hint">บอกได้ทุกอย่าง ไม่ว่าจะเป็นปัญหาเล็กหรือใหญ่</p>
+      <textarea name="work_problems" placeholder="เช่น ข้อมูลไม่ครบ ต้องรอคนอื่น ระบบช้า เอกสารซ้ำซ้อน..."></textarea>
+
+      <label class="field-label">แนวทางการแก้ปัญหาที่เกิดขึ้น</label>
+      <p class="hint">ถ้ายังไม่มีแนวทาง ข้ามได้เลยครับ</p>
+      <textarea name="work_solutions" placeholder="เช่น อยากให้มีระบบตรวจสอบอัตโนมัติ อยากได้ template สำเร็จรูป..."></textarea>
     </div>
 
     <div class="section">
@@ -347,6 +355,8 @@
       time_wasting: form.time_wasting.value,
       repetitive_tasks: form.repetitive_tasks.value,
       wish_help: form.wish_help.value,
+      work_problems: form.work_problems.value,
+      work_solutions: form.work_solutions.value,
       dept_q1: form.querySelector('input[name="dept_q1"]:checked')?.value || '',
       dept_q2: form.querySelector('input[name="dept_q2"]:checked')?.value || form.querySelector('textarea[name="dept_q2"]')?.value || '',
       dept_q3: form.querySelector('textarea[name="dept_q3"]')?.value || '',
